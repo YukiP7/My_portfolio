@@ -1,49 +1,43 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { skillGroups } from '../data/profile';
+import { Reveal, SectionHeading, Icon } from './ui';
 
-const skillGroups = {
-  "👩‍💻 Programming & Scripting": [
-    "Python", "Java" , "SQL"
-  ],
-  "📊 Data Analysis & BI Tools": [
-    "Pandas", "NumPy", "Power BI", "Excel"
-  ],
-  "🧠 Machine Learning & Modeling": [
-    "Scikit-learn", "Matplotlib", "Feature Engineering", "EDA", "Data Cleaning" , "Data visualization" , "Supervised & Unsupervised ML"
-  ],
-  "🌐 Web Development (UI/UX)": [
-    "HTML", "CSS","JavaScript", "React.js", "Tailwind CSS", "API Integration", "Appwrite"
-  ]
-};
+const Skills = () => (
+  <section id="skills" className="mx-auto max-w-6xl px-6 py-28">
+    <SectionHeading
+      eyebrow="04 · Skills"
+      title="The toolkit"
+      subtitle="Used every day on real business data, not just in tutorials."
+    />
 
-const Skills = () => {
-  return (
-    <div className="min-h-screen bg-gray-900 text-white py-28 px-6">
-      <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-12 text-center">My Skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {Object.entries(skillGroups).map(([groupTitle, skills], index) => (
-            <div key={groupTitle}>
-              <h3 className="text-2xl font-semibold mb-4 text-yellow-400">{groupTitle}</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {skills.map((skill, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, delay: (index + i) * 0.05 }}
-                    className="bg-gray-800 p-3 rounded-lg shadow-lg text-center text-sm font-medium hover:bg-blue-500 hover:text-white transition"
-                  >
-                    {skill}
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {skillGroups.map((g, gi) => (
+        <Reveal key={g.title} delay={gi * 0.06} className="glass glass-hover p-6">
+          <div className="mb-5 flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-violet-500/20 text-cyan-300">
+              <Icon name={g.icon} />
+            </span>
+            <h3 className="text-lg font-semibold text-white">{g.title}</h3>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {g.items.map((s, i) => (
+              <motion.span
+                key={s}
+                initial={{ opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.15 + i * 0.04 }}
+                className="chip transition hover:border-cyan-400/50 hover:text-white"
+              >
+                {s}
+              </motion.span>
+            ))}
+          </div>
+        </Reveal>
+      ))}
     </div>
-  );
-};
+  </section>
+);
 
 export default Skills;

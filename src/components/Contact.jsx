@@ -1,67 +1,60 @@
 import React from 'react';
-import { FaEnvelope, FaPhone, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaDownload, FaArrowRight } from 'react-icons/fa';
+import { profile } from '../data/profile';
+import { Reveal } from './ui';
 
-const Contact = () => {
-  return (
-    <div className="min-h-screen bg-gray-900 text-white py-32 px-8 md:px-24">
-      <h1 className="text-4xl font-bold mb-2 text-yellow-400">Let’s Work Together!</h1>
-      <p className="text-gray-300 mb-10">
-        Feel free to get in touch with me. I am always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
-      </p>
+const CARDS = [
+  { icon: FaEnvelope, label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  { icon: FaPhone, label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
+  { icon: FaLinkedin, label: 'LinkedIn', value: 'yukti-garg', href: profile.links.linkedin, external: true },
+  { icon: FaGithub, label: 'GitHub', value: 'YukiP7', href: profile.links.github, external: true },
+];
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {/* Email */}
-        <div className="bg-gray-800 p-6 rounded-lg flex items-center space-x-4 shadow-md hover:shadow-lg transition">
-          <FaEnvelope className="text-yellow-400 text-3xl" />
-          <div>
-            <h2 className="text-sm text-gray-400">EMAIL</h2>
-            <p className="text-lg font-semibold text-white">gargyukti112@gmail.com</p>
-          </div>
+const Contact = () => (
+  <section id="contact" className="mx-auto max-w-6xl px-6 py-28">
+    <Reveal className="glass relative overflow-hidden p-8 md:p-14">
+      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl" />
+      <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl" />
+
+      <div className="relative">
+        <p className="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-cyan-400">05 · Contact</p>
+        <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white md:text-5xl">
+          Have data that needs to <span className="text-gradient">drive a decision</span>?
+        </h2>
+        <p className="mt-4 max-w-xl text-lg text-slate-400">
+          I&apos;m happy to talk about analytics roles, projects or ideas. The fastest way to reach me is email.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a href={`mailto:${profile.email}`} className="btn-primary">
+            Say hello <FaArrowRight />
+          </a>
+          <a href={profile.resume} download="Yukti_Garg_Resume.pdf" className="btn-ghost">
+            <FaDownload /> Download resume
+          </a>
         </div>
 
-        {/* Phone */}
-        <div className="bg-gray-800 p-6 rounded-lg flex items-center space-x-4 shadow-md hover:shadow-lg transition">
-          <FaPhone className="text-yellow-400 text-3xl" />
-          <div>
-            <h2 className="text-sm text-gray-400">Call Me</h2>
-            <p className="text-lg font-semibold text-white">+91 7895434637</p>
-          </div>
-        </div>
-
-        {/* LinkedIn */}
-        <div className="bg-gray-800 p-6 rounded-lg flex items-center space-x-4 shadow-md hover:shadow-lg transition">
-          <FaLinkedin className="text-yellow-400 text-3xl" />
-          <div>
-            <h2 className="text-sm text-gray-400">LinkedIn</h2>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CARDS.map(({ icon: I, label, value, href, external }) => (
             <a
-              href="https://www.linkedin.com/in/yukti-garg-8397b4218/"
-              className="text-blue-400 hover:underline break-all"
-              target="_blank"
-              rel="noopener noreferrer"
+              key={label}
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 transition hover:border-cyan-400/40 hover:bg-white/[0.05]"
             >
-              https://www.linkedin.com/in/yukti-garg-8397b4218/
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-300 transition group-hover:scale-110">
+                <I />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs uppercase tracking-wider text-slate-500">{label}</span>
+                <span className="block truncate text-sm font-medium text-slate-200">{value}</span>
+              </span>
             </a>
-          </div>
-        </div>
-
-        {/* GitHub */}
-        <div className="bg-gray-800 p-6 rounded-lg flex items-center space-x-4 shadow-md hover:shadow-lg transition">
-          <FaGithub className="text-yellow-400 text-3xl" />
-          <div>
-            <h2 className="text-sm text-gray-400">GitHub</h2>
-            <a
-              href="https://github.com/YukiP7"
-              className="text-blue-400 hover:underline break-all"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              https://github.com/YukiP7
-            </a>
-          </div>
+          ))}
         </div>
       </div>
-    </div>
-  );
-};
+    </Reveal>
+  </section>
+);
 
 export default Contact;

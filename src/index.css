@@ -1,3 +1,48 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; }
+  body {
+    @apply bg-ink-950 text-slate-200 font-sans antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(34, 211, 238, 0.10), transparent 60%),
+      radial-gradient(50rem 35rem at -10% 20%, rgba(139, 92, 246, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-cyan-400/30 text-white; }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.25)];
+  }
+  .glass-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:bg-white/[0.05];
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-300;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-cyan-400 px-6 py-3 font-semibold text-ink-950 transition hover:bg-cyan-300 hover:shadow-[0_0_30px_rgba(34,211,238,0.35)];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-float { animation: none; }
+}
