@@ -5,6 +5,7 @@
 import iplImage from '../assets/images/ipl_dashboard_screenshot.png';
 import coursesImage from '../assets/images/courses_dashboard.png';
 import sqlImage from '../assets/images/sql_case_studies.png';
+import blinkitImage from '../assets/images/blinkit_dashboard.png';
 import resumePdf from '../assets/documents/Yukti_resume.pdf';
 
 export const profile = {
@@ -97,6 +98,29 @@ export const projects = [
         'Built interactive dashboards for conversion, response time, engagement and channel performance.',
       ],
       insights: ['Revenue Growth and Pre-Sales teams can prioritise high-intent leads and tune their follow-up strategy.'],
+    },
+  },
+  {
+    id: 'blinkit',
+    title: 'Blinkit Grocery Sales & BI Dashboard',
+    summary: 'Interactive Power BI dashboard tracking sales across product categories, outlet locations and outlet types, with Google Sheets as a refreshing data source.',
+    category: 'Analytics & BI',
+    image: blinkitImage,
+    metric: { value: '8,523', label: 'items analysed' },
+    tags: ['Power BI', 'DAX', 'Power Query', 'Google Sheets'],
+    github: 'https://github.com/YukiP7/blinkit_Grocery_Dashboard',
+    details: {
+      problem: 'A grocery business needed one place to monitor sales performance across products, outlet locations and outlet types, refreshed regularly instead of rebuilt by hand.',
+      approach: [
+        'Built DAX measures and KPI cards for total sales, average sales, item count and customer rating.',
+        "Connected Google Sheets through Power BI's Web connector and built Power Query transformations to simulate periodically refreshed reporting.",
+        'Added dynamic slicers (outlet size, location type, establishment year) to explore sales trends, product performance and outlet-level revenue.',
+      ],
+      insights: [
+        'Supermarket Type 1 outlets drive about 65% of total sales.',
+        'Fruits & Vegetables and Snack Foods are the top-selling categories.',
+        'Tier 3 locations contribute the largest share of sales (~39%), ahead of Tier 2 and Tier 1.',
+      ],
     },
   },
   {
